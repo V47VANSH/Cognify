@@ -3,7 +3,7 @@ import User from "@/lib/models/User";
 
 async function getUserByClerkId(clerkId) {
   await dbConnect();
-  const user = await User.findOne({ clerkID: clerkId }).lean();
+  const user = await User.findOne({ clerkId: clerkId }).lean();
   return user;
 }
 
