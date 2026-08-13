@@ -12,6 +12,16 @@ import { verifyRoomToken } from './roomToken.mjs';
  * not here, so the database stays the single source of truth.
  */
 
+// Fail at boot rather than silently rejecting every join attempt later.
+if (!process.env.SOCKET_SHARED_SECRET || process.env.SOCKET_SHARED_SECRET.length < 32) {
+  console.error(
+    'SOCKET_SHARED_SECRET must be set to a random string of at least 32 characters.\n' +
+      'Generate one with:\n' +
+      '  node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"',
+  );
+  process.exit(1);
+}
+
 const PORT = Number(process.env.SOCKET_PORT ?? 3001);
 
 // In production, restrict this to the app's real origin.
