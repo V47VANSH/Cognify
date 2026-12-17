@@ -17,7 +17,7 @@ if (!process.env.SOCKET_SHARED_SECRET || process.env.SOCKET_SHARED_SECRET.length
   console.error(
     'SOCKET_SHARED_SECRET must be set to a random string of at least 32 characters.\n' +
       'Generate one with:\n' +
-      '  node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"',
+      "  node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
   );
   process.exit(1);
 }
