@@ -22,8 +22,8 @@
     "@clerk/nextjs": "^6.9.5",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.468.0",
-    "mongoose": "^8.9.0",
-    "next": "^15.1.4",
+    "mongoose": "^9.13.6",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "socket.io": "^4.8.1",
@@ -44,5 +44,10 @@
     "prettier-plugin-tailwindcss": "^0.6.9",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
   }
 }
